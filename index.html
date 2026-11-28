@@ -3,132 +3,352 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>duggy ($DUGGY)</title>
-<meta name="description" content="everyone ask where bottom. duggy go look. still diggin.">
+<title>duggy ($DUGGY) - everyone dig for bottom. duggy dig for gold.</title>
+<meta name="description" content="duggy is the dog the spurdo / apu / gondola family never had. everyone dig for bottom. duggy dig for gold. still diggin. $DUGGY, paired with gold.">
+<meta name="theme-color" content="#ffc90e">
+<link rel="canonical" href="https://duggy.fun/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://duggy.fun/">
+<meta property="og:site_name" content="duggy">
 <meta property="og:title" content="duggy ($DUGGY)">
-<meta property="og:description" content="everyone ask where bottom. duggy go look.">
-<meta property="og:image" content="img/og-1200x630.png">
+<meta property="og:description" content="everyone dig for bottom. duggy dig for gold. still diggin.">
+<meta property="og:image" content="https://duggy.fun/assets/brand/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="duggy, a badly drawn ms paint dog, in a hole. still diggin.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/favicon.png">
-<style>
-  :root { --ink: #000; --brown: #b5835a; --dirt: #784e2c; --paper: #fff; --red: #ed1c24; --green: #22b14c; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 20px "Comic Sans MS", "Comic Sans", cursive; }
-  img { display: block; max-width: 100%; image-rendering: auto; }
-  a { color: inherit; }
-  header { display: flex; align-items: center; gap: 14px; padding: 12px 4vw; border-bottom: 4px solid var(--ink); }
-  header img { width: 48px; height: 48px; border: 3px solid var(--ink); border-radius: 50%; }
-  header b { font-size: 28px; }
-  header nav { margin-left: auto; display: flex; gap: 18px; flex-wrap: wrap; }
-  section { padding: 60px 4vw; border-bottom: 4px solid var(--ink); }
-  h2 { font-size: clamp(34px, 5vw, 56px); margin: 0 0 10px; }
-  .sub { margin: 0 0 30px; }
-  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; align-items: center; }
-  .hero h1 { font-size: clamp(70px, 12vw, 170px); line-height: .9; margin: 0; color: var(--brown);
-             -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; }
-  .hero .tag { font-size: clamp(24px, 3vw, 36px); margin: 18px 0 26px; }
-  .ca { display: flex; gap: 10px; align-items: center; border: 4px solid var(--ink); padding: 10px 12px; max-width: 560px; background: #fff; }
-  .ca code { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; }
-  .btn { display: inline-block; border: 4px solid var(--ink); background: var(--brown); color: #000; padding: 10px 20px;
-         font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
-  .btn:hover { background: var(--dirt); color: #fff; }
-  .links { display: flex; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
-  .lore p { max-width: 760px; }
-  .lore .big { font-size: 34px; font-weight: 700; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
-  .grid img { border: 4px solid var(--ink); cursor: pointer; }
-  .threads { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 20px; align-items: start; }
-  .threads img { border: 4px solid var(--ink); cursor: pointer; }
-  .how ol { padding-left: 1.2em; max-width: 760px; }
-  .how li { margin: 0 0 14px; }
-  footer { padding: 40px 4vw 60px; text-align: center; }
-  footer img { width: 90px; margin: 0 auto 12px; border: 3px solid var(--ink); border-radius: 50%; }
-  #lb { position: fixed; inset: 0; background: #000c; display: flex; align-items: center; justify-content: center; padding: 20px; }
-  #lb[hidden] { display: none; }
-  #lb img { max-height: 92vh; max-width: 92vw; border: 4px solid #fff; }
-  @media (max-width: 800px) { .hero { grid-template-columns: 1fr; } .threads { grid-template-columns: 1fr; } }
-</style>
+<meta name="twitter:title" content="duggy ($DUGGY)">
+<meta name="twitter:description" content="everyone dig for bottom. duggy dig for gold. still diggin.">
+<meta name="twitter:image" content="https://duggy.fun/assets/brand/og-1200x630.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap">
+<link rel="preload" as="image" href="img/hero-a.png">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <img src="img/pfp-400.png" alt=""><b>duggy</b>
-  <nav><a href="#lore">what</a><a href="#memes">memes</a><a href="#biz">/biz/</a><a href="#how">how</a></nav>
+<a class="skip" href="#gold">skip the dirt</a>
+
+<header class="bar">
+  <a class="brand" href="#dig"><img src="assets/favicon-64.png" alt="" width="34" height="34"><b>duggy</b></a>
+  <nav aria-label="sections">
+    <a href="#gold">gold</a>
+    <a href="#lore">lore</a>
+    <a href="#words">words</a>
+    <a href="#memes" data-needs="memes">memes</a>
+    <a href="#comics" data-needs="comics">comics</a>
+    <a href="#greentext" data-needs="threads">greentext</a>
+    <a href="#stickers" data-needs="stickers">stickers</a>
+    <a href="#gifs" data-needs="gifs">gifs</a>
+    <a href="#tv" data-needs="tv">tv</a>
+    <a href="#maker">maker</a>
+    <a href="#buy">buy</a>
+  </nav>
+  <button class="snd" id="snd" type="button" aria-pressed="false" title="sound (off)"><img src="img/ic-sound-off.png" alt="sound off" width="32" height="32"></button>
 </header>
 
-<section class="hero">
-  <div>
-    <h1>DUGGY</h1>
-    <p class="tag">everyone ask where bottom.<br>duggy go look.</p>
-    <div class="ca"><b>CA</b><code id="ca">still diggin. soon.</code><button class="btn" id="copy" type="button">copy</button></div>
-    <div class="links">
-      <a class="btn" id="buy" href="#" target="_blank" rel="noopener">buy</a>
-      <a class="btn" id="chart" href="#" target="_blank" rel="noopener">chart</a>
-      <a class="btn" id="x" href="#" target="_blank" rel="noopener">x</a>
+<main>
+<!-- ======================= HERO: the paint window you dig in ======================= -->
+<section id="dig" class="hero">
+  <div class="win paint-win">
+    <div class="title"><img src="assets/favicon-32.png" alt="" width="18" height="18"><span>duggy.bmp - Paint</span><img class="tbb" src="img/tb-btns.png" alt="" width="96" height="30"></div>
+    <div class="menu" aria-hidden="true"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>I</u>mage</span><span><u>C</u>olors</span><span><u>D</u>ig</span><span><u>H</u>elp</span></div>
+    <div class="paint-body">
+      <div class="toolbox" role="toolbar" aria-label="dig tools">
+        <button class="tool" type="button" data-tool="paw" aria-pressed="false" title="paw: small dig"><img src="img/tool-paw.png" alt="paw" width="40" height="40"></button>
+        <button class="tool on" type="button" data-tool="shovel" aria-pressed="true" title="shovel: normal dig"><img src="img/tool-shovel.png" alt="shovel" width="40" height="40"></button>
+        <button class="tool" type="button" data-tool="pick" aria-pressed="false" title="pickaxe: big dig"><img src="img/tool-pick.png" alt="pickaxe" width="40" height="40"></button>
+        <button class="tool" type="button" data-tool="refill" title="bucket: put the dirt back"><img src="img/tool-refill.png" alt="put the dirt back" width="40" height="40"></button>
+      </div>
+      <div class="dig-area" id="dig-area">
+        <div class="under" id="under">
+          <div class="under-text" id="under-text">
+            <div class="boil logo" id="logo"><img src="img/logo-a.png" alt="DUGGY" width="781" height="204"><img src="img/logo-b.png" alt="" width="781" height="204"></div>
+            <h1 id="tagline">everyone dig for bottom.<br><span class="gold-txt">duggy dig for gold.</span></h1>
+            <p class="still">still diggin.</p>
+          </div>
+          <div class="boil under-duggy" id="under-duggy"><img src="img/hero-a.png" alt="duggy, a brown ms paint dog, waist deep in his hole next to a sign that says gold?" width="1071" height="654"><img src="img/hero-b.png" alt="" width="1071" height="654"></div>
+        </div>
+        <canvas id="dirt" aria-label="dirt over the picture. drag or swipe to dig." role="img"></canvas>
+        <p class="dig-say" id="dig-say" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="colorbox">
+      <div class="cur" aria-hidden="true"><i id="cur-a"></i><i id="cur-b"></i></div>
+      <div class="swatches" id="swatches" role="group" aria-label="colour under the dirt"></div>
+    </div>
+    <div class="status">
+      <span>ur holes dug: <b id="holes">0</b></span>
+      <span>ur gold found: <b id="goldn">0</b></span>
+      <span class="muted">counted in ur browser only. not a real stat.</span>
     </div>
   </div>
-  <img src="img/duggy-arms-up.png" alt="duggy, a brown ms paint dog with dirty paws">
+
+  <div class="win ca-win" id="ca">
+    <div class="title"><span>contract.txt - Notepad</span><img class="tbb" src="img/tb-btns.png" alt="" width="96" height="30"></div>
+    <div class="ca-body">
+      <p class="label">$DUGGY contract address</p>
+      <div class="ca-row">
+        <code id="ca-text" class="field ca-text empty">still diggin. soon.</code>
+        <button class="btn gold" type="button" id="ca-copy" disabled>copy</button>
+      </div>
+      <p class="ca-note" id="ca-note">no CA yet. any address u see before it shows up here or on our x is not us.</p>
+      <div class="links">
+        <a class="btn" data-link="buy" aria-disabled="true">buy <small>soon</small></a>
+        <a class="btn" data-link="chart" aria-disabled="true">chart <small>soon</small></a>
+        <a class="btn" data-link="x" aria-disabled="true">x <small>soon</small></a>
+        <a class="btn" data-link="telegram" aria-disabled="true">telegram <small>soon</small></a>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="lore" id="lore">
-  <h2>what is duggy</h2>
-  <p>duggy is the dog the spurdo, apu and gondola family never had. drawn in ms paint. dirt on his face.</p>
-  <p>every red day the whole timeline ask the same thing: where is the bottom. nobody go and look.</p>
-  <p>duggy go and look. he dig. he find a hole. he dig the hole. he find more hole.</p>
-  <p class="big">he not find bottom yet.<br>he still diggin.</p>
+<div class="ground" aria-hidden="true"></div>
+
+<!-- ======================= PAIRED WITH GOLD ======================= -->
+<section id="gold" class="sec">
+  <h2 class="h"><img src="img/ic-gold.png" alt="" width="64" height="64"><span>paired with gold</span></h2>
+  <p class="sub">duggy no trade for sol. duggy trade for gold.</p>
+  <div class="cols dig-in">
+    <div class="win">
+      <div class="title"><span>gold.txt - Notepad</span><img class="tbb" src="img/tb-btns.png" alt="" width="96" height="30"></div>
+      <div class="txt">
+        <p>most pump.fun coins trade against SOL. duggy no.</p>
+        <p>$DUGGY's pool is <b class="hl">DUGGY / <span data-pair="ticker">PAXG</span></b> instead of DUGGY / SOL. <span data-pair="ticker">PAXG</span> is <span data-pair="name">PAX Gold</span>: tokenized gold. so duggy's value is counted in gold, not in SOL.</p>
+        <p>u dig with duggy, u dig for gold. that's the whole joke.</p>
+        <p class="small">$DUGGY itself is not gold and not backed by gold. it's a meme coin about a dog in a hole.</p>
+      </div>
+    </div>
+    <div class="win pair-card">
+      <div class="title"><span>pair.ini</span><img class="tbb" src="img/tb-btns.png" alt="" width="96" height="30"></div>
+      <div class="txt">
+        <p class="pair-state" id="pair-state">planned pair: PAXG</p>
+        <dl class="kv">
+          <dt>pair token</dt><dd><span data-pair="name">PAX Gold</span> (<span data-pair="ticker">PAXG</span>)</dd>
+          <dt>PAXG solana mint</dt><dd><code id="pair-mint" class="mint">-</code> <button class="btn tiny" type="button" id="pair-copy">copy</button></dd>
+          <dt>$DUGGY CA</dt><dd><code id="pair-ca">still diggin. soon.</code></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="memes">
-  <h2>memes</h2>
-  <p class="sub">take all. duggy no mind.</p>
-  <div class="grid" id="grid"></div>
+<div class="ground" aria-hidden="true"></div>
+
+<!-- ======================= LORE ======================= -->
+<section id="lore" class="sec">
+  <h2 class="h"><img src="img/ic-lore.png" alt="" width="64" height="64"><span>lore (it's a hole)</span></h2>
+  <p class="sub">duggy go look.</p>
+  <div class="cols lore dig-in">
+    <div class="win">
+      <div class="title"><span>lore.txt - Notepad</span><img class="tbb" src="img/tb-btns.png" alt="" width="96" height="30"></div>
+      <div class="txt story">
+        <p>every red day the whole timeline ask the same thing. <b>where bottom?</b></p>
+        <p>everyone dig for bottom. nobody find it.</p>
+        <p>duggy no care about bottom. <b class="hl">duggy dig for gold.</b></p>
+        <p>duggy find hole. dig hole. find more hole. sometimes tiny shiny. mostly more hole.</p>
+        <p>he dig past the bottom. past the real bottom. past the actual bottom. past the final bottom fr.</p>
+        <p>paws too dirty to stop. he's still diggin.</p>
+        <p class="sig">one day gold.</p>
+      </div>
+    </div>
+    <div class="win who">
+      <div class="title"><span>who.bmp - Paint</span><img class="tbb" src="img/tb-btns.png" alt="" width="96" height="30"></div>
+      <div class="txt">
+        <div class="pop" aria-hidden="true">
+          <img class="pop-l" src="img/pop-back.png" alt="" width="800" height="410" loading="lazy">
+          <div class="pop-clip"><div class="pop-dog"><div class="boil"><img src="img/pop-duggy-a.png" alt="" width="800" height="410" loading="lazy"><img src="img/pop-duggy-b.png" alt="" width="800" height="410" loading="lazy"></div><img class="pop-tongue" src="img/pop-tongue.png" alt="" width="800" height="410" loading="lazy"></div></div>
+          <img class="pop-l" src="img/pop-front.png" alt="" width="800" height="410" loading="lazy">
+        </div>
+        <p>the dog the spurdo / apu / gondola crayon family never had. brown. drawn badly in ms paint. googly eyes looking two ways. tongue out. dirt on his head.</p>
+        <p>face never change. he just dig.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="biz">
-  <h2>/biz/ is talking</h2>
-  <p class="sub">anon he IS the bottom</p>
-  <div class="threads" id="threads"></div>
+<div class="ground" aria-hidden="true"></div>
+
+<!-- ======================= GLOSSARY ======================= -->
+<section id="words" class="sec">
+  <h2 class="h"><img src="img/ic-words.png" alt="" width="64" height="64"><span>how duggy talk</span></h2>
+  <p class="sub">say it in the replies. duggy will know.</p>
+  <ul class="gloss dig-in" id="gloss"></ul>
 </section>
 
-<section class="how" id="how">
-  <h2>how to dig with duggy</h2>
-  <ol>
-    <li><b>get a wallet.</b> phantom or solflare. write ur words down. do not bury them.</li>
-    <li><b>get some SOL.</b> buy on an exchange, send to ur wallet.</li>
-    <li><b>buy $DUGGY.</b> paste the CA. check it twice. duggy can't read.</li>
-    <li><b>dig in.</b> paws too dirty to sell.</li>
+<div class="ground" aria-hidden="true"></div>
+
+<!-- ======================= MEMES ======================= -->
+<section id="memes" class="sec" data-section="memes">
+  <h2 class="h"><img src="img/ic-memes.png" alt="" width="64" height="64"><span>memes</span></h2>
+  <p class="sub">duggy draw these with a mouse. take them. post them.</p>
+  <div class="grid dig-in" id="memes-grid"></div>
+</section>
+
+<!-- ======================= COMICS ======================= -->
+<section id="comics" class="sec" data-section="comics">
+  <h2 class="h"><img src="img/ic-comics.png" alt="" width="64" height="64"><span>comics</span></h2>
+  <p class="sub">small stories. all of them end in a hole.</p>
+  <div class="grid comics dig-in" id="comics-grid"></div>
+</section>
+
+<!-- ======================= GREENTEXT ======================= -->
+<section id="greentext" class="sec" data-section="threads">
+  <h2 class="h"><img src="img/ic-green.png" alt="" width="64" height="64"><span>duggy greentext</span></h2>
+  <p class="sub">fake threads. memes we made. not real posts.</p>
+  <div class="grid threads dig-in" id="threads-grid"></div>
+</section>
+
+<!-- ======================= STICKERS ======================= -->
+<section id="stickers" class="sec" data-section="stickers">
+  <h2 class="h"><img src="img/ic-sticker.png" alt="" width="64" height="64"><span>stickers</span></h2>
+  <p class="sub">see-through png. stick them on everything. or put the whole pack in ur telegram.</p>
+  <p class="sub"><a class="btn gold" data-link="stickers" aria-disabled="true">add to telegram <small>soon</small></a></p>
+  <div class="grid stickers dig-in" id="stickers-grid"></div>
+</section>
+
+<!-- ======================= GIFS ======================= -->
+<section id="gifs" class="sec" data-section="gifs">
+  <h2 class="h"><img src="img/ic-film.png" alt="" width="64" height="64"><span>reaction gifs</span></h2>
+  <p class="sub">for the replies. point at one to play it.</p>
+  <div class="grid gifs dig-in" id="gifs-grid"></div>
+</section>
+
+<!-- ======================= TV: trailer + reels ======================= -->
+<section id="tv" class="sec" data-section="tv">
+  <h2 class="h"><img src="img/ic-reels.png" alt="" width="64" height="64"><span>duggy tv</span></h2>
+  <p class="sub" id="tv-sub">the trailer, and tall ones for ur phone.</p>
+  <div class="tv dig-in">
+    <div class="win video-win" id="trailer" hidden>
+      <div class="title"><span>duggy.avi - Media Player</span><img class="tbb" src="img/tb-btns.png" alt="" width="96" height="30"></div>
+      <div class="video-body" id="video-body"></div>
+    </div>
+    <div class="reels" id="reels" hidden></div>
+  </div>
+</section>
+
+<div class="ground" aria-hidden="true"></div>
+
+<!-- ======================= MEME MAKER ======================= -->
+<section id="maker" class="sec">
+  <h2 class="h"><img src="img/ic-brush.png" alt="" width="64" height="64"><span>make ur own</span></h2>
+  <p class="sub">pick dirt. drag duggy. type dumb words. save.</p>
+  <div class="win maker-win dig-in">
+    <div class="title"><span>ur meme.bmp - Paint</span><img class="tbb" src="img/tb-btns.png" alt="" width="96" height="30"></div>
+    <div class="maker">
+      <div class="m-stage">
+        <canvas id="mk" width="1000" height="1000" aria-label="meme canvas. drag things to move them, yellow corner to resize."></canvas>
+        <p class="m-hint">tap / click a thing to pick it, then drag = move. yellow corner / wheel / pinch = size. arrows nudge. tap empty space to let go.</p>
+      </div>
+      <div class="m-side">
+        <fieldset>
+          <legend>1. where</legend>
+          <div class="m-bgs" id="mk-bgs"></div>
+          <div class="palette" id="mk-colors" role="group" aria-label="flat colour"></div>
+        </fieldset>
+        <fieldset>
+          <legend>2. who (click to add)</legend>
+          <div class="m-sprites" id="mk-sprites"></div>
+        </fieldset>
+        <fieldset>
+          <legend>3. the picked thing</legend>
+          <label class="row">size <input type="range" id="mk-size" min="0.1" max="3" step="0.01" value="1"></label>
+          <label class="row">turn <input type="range" id="mk-rot" min="-180" max="180" step="1" value="0"></label>
+          <div class="btnrow">
+            <button class="btn tiny" type="button" id="mk-flip">flip</button>
+            <button class="btn tiny" type="button" id="mk-front">to front</button>
+            <button class="btn tiny" type="button" id="mk-del">bin it</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>4. words</legend>
+          <label class="row">top <input class="field" type="text" id="mk-top" maxlength="80" value="everyone dig for bottom" autocomplete="off"></label>
+          <label class="row">bottom <input class="field" type="text" id="mk-bot" maxlength="80" value="duggy dig for gold" autocomplete="off"></label>
+          <label class="row">size <input type="range" id="mk-tsize" min="40" max="130" step="1" value="76"></label>
+          <div class="btnrow" role="group" aria-label="text colour">
+            <button class="btn tiny on" type="button" data-tc="#000000" aria-pressed="true">black</button>
+            <button class="btn tiny" type="button" data-tc="#ffffff" aria-pressed="false">white</button>
+            <button class="btn tiny" type="button" data-tc="#ffc90e" aria-pressed="false">gold</button>
+          </div>
+        </fieldset>
+        <div class="btnrow big">
+          <button class="btn" type="button" id="mk-random">random</button>
+          <button class="btn" type="button" id="mk-clear">clear</button>
+          <button class="btn gold" type="button" id="mk-dl">save png</button>
+        </div>
+        <p class="m-msg" id="mk-msg" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ground" aria-hidden="true"></div>
+
+<!-- ======================= HOW TO BUY ======================= -->
+<section id="buy" class="sec">
+  <h2 class="h"><img src="img/ic-coin.png" alt="" width="64" height="64"><span>how to get $DUGGY</span></h2>
+  <p class="sub">slow. careful. check the CA.</p>
+  <ol class="steps dig-in">
+    <li class="win"><div class="title"><span>1.txt</span></div><div class="txt"><b>get a solana wallet.</b> phantom or solflare. write the seed words on paper. never give them to anyone. not even duggy.</div></li>
+    <li class="win"><div class="title"><span>2.txt</span></div><div class="txt"><b>put SOL in it.</b> buy it on an exchange, send it to ur wallet address.</div></li>
+    <li class="win"><div class="title"><span>3.txt</span></div><div class="txt"><b>copy the CA from this page.</b> only from here or our x. <span id="buy-ca-state">no CA yet. still diggin.</span></div></li>
+    <li class="win"><div class="title"><span>4.txt</span></div><div class="txt"><b>swap for $DUGGY.</b> on pump.fun or a solana swap app. the pool is DUGGY / PAXG, so ur app may go SOL &rarr; PAXG &rarr; DUGGY. check the route + CA before u press the button.</div></li>
+    <li class="win"><div class="title"><span>5.txt</span></div><div class="txt"><b>dug in.</b> u dig with duggy now. post ur hole.</div></li>
   </ol>
 </section>
 
-<footer>
-  <img src="img/pfp-400.png" alt="">
-  <p>$DUGGY is a meme coin with no intrinsic value or expectation of financial return. no team, no roadmap. just a dog in a hole.</p>
+<!-- ======================= ARTICLE (only once CONFIG.links.article is set) ======================= -->
+<section id="article" class="sec" hidden>
+  <div class="win article-win">
+    <div class="title"><span>the duggy article.txt</span><img class="tbb" src="img/tb-btns.png" alt="" width="96" height="30"></div>
+    <div class="article-body">
+      <img id="article-img" alt="duggy article cover" width="900" height="360" loading="lazy">
+      <div class="txt"><p>duggy wrote a long one. (someone wrote it for him. duggy can't type, paws too dirty.)</p><a class="btn gold" id="article-link" target="_blank" rel="noopener">read it on x</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="pop small-pop" aria-hidden="true">
+    <img class="pop-l" src="img/pop-back.png" alt="" width="800" height="410" loading="lazy">
+    <div class="pop-clip"><div class="pop-dog"><div class="boil"><img src="img/pop-duggy-a.png" alt="" width="800" height="410" loading="lazy"><img src="img/pop-duggy-b.png" alt="" width="800" height="410" loading="lazy"></div><img class="pop-tongue" src="img/pop-tongue.png" alt="" width="800" height="410" loading="lazy"></div></div>
+    <img class="pop-l" src="img/pop-front.png" alt="" width="800" height="410" loading="lazy">
+  </div>
+  <div class="win foot-win">
+    <div class="title"><span>read me.txt</span></div>
+    <div class="txt">
+      <p><b>$DUGGY is a meme coin.</b> no team promises, no roadmap, no intrinsic value, no expectation of profit. it is not gold and not backed by gold; its pool is just paired with a gold token (PAXG). crypto can go to zero. only use money u are ok losing. nothing here is financial advice. duggy is a drawing of a dog.</p>
+      <p class="small">the hole + gold counters on this site live in ur own browser (localStorage). they are not stats. no tracking, no cookies.</p>
+    </div>
+  </div>
+  <p class="bye">gn. still diggin.</p>
 </footer>
 
-<div id="lb" hidden><img alt=""></div>
+<div class="holes" id="holes-layer" aria-hidden="true"></div>
 
-<script>
-const CONFIG = { ca: "", links: { buy: "", chart: "", x: "" } };
-const $ = (s) => document.querySelector(s);
-if (CONFIG.ca) $("#ca").textContent = CONFIG.ca;
-for (const k of ["buy", "chart", "x"]) if (CONFIG.links[k]) $("#" + k).href = CONFIG.links[k];
-$("#copy").onclick = async () => {
-  if (!CONFIG.ca) { $("#copy").textContent = "not yet"; return; }
-  await navigator.clipboard.writeText(CONFIG.ca);
-  $("#copy").textContent = "copied";
-};
-const MEMES = ["01_where_bottom", "02_still_diggin", "03_layers", "04_dirty_paws", "05_dug_in",
-               "06_red_day", "07_gm", "08_find_hole", "09_frens", "10_heard_bottom"];
-const THREADS = ["01_greentext", "02_bottom_signal", "03_mfw", "04_what_dig", "05_post_duggy"];
-const add = (box, src) => {
-  const im = document.createElement("img");
-  im.src = src; im.loading = "lazy"; im.alt = "duggy meme";
-  im.onclick = () => { $("#lb img").src = src; $("#lb").hidden = false; };
-  box.appendChild(im);
-};
-MEMES.forEach((m) => add($("#grid"), `img/memes/${m}.png`));
-THREADS.forEach((t) => add($("#threads"), `img/threads/${t}.png`));
-$("#lb").onclick = () => ($("#lb").hidden = true);
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("#lb").hidden = true; });
-</script>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lb-title">
+  <div class="win lb-win">
+    <div class="title"><span id="lb-title">meme</span><button class="x" type="button" id="lb-close" aria-label="close">x</button></div>
+    <div class="lb-body">
+      <button class="lb-nav prev" type="button" id="lb-prev" aria-label="previous">&lt;</button>
+      <div class="lb-media" id="lb-media"></div>
+      <button class="lb-nav next" type="button" id="lb-next" aria-label="next">&gt;</button>
+    </div>
+    <div class="lb-bar">
+      <span id="lb-count"></span>
+      <a class="btn gold" id="lb-dl" download>save</a>
+      <a class="btn" id="lb-dl2" download hidden>mp4</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/manifest.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

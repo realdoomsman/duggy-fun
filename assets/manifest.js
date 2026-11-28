@@ -2,8 +2,10 @@
 window.DUGGY = {
  "brand": {
   "banner-1500x500": "assets/brand/banner-1500x500.png",
+  "coin-1000": "assets/brand/coin-1000.png",
   "duggy-arms-up": "assets/brand/duggy-arms-up.png",
   "duggy-stand": "assets/brand/duggy-stand.png",
+  "logo": "assets/brand/logo.png",
   "og-1200x630": "assets/brand/og-1200x630.png",
   "pfp-400": "assets/brand/pfp-400.png",
   "pfp": "assets/brand/pfp.png"
@@ -11,73 +13,325 @@ window.DUGGY = {
  "memes": [
   {
    "src": "assets/memes/01_where_bottom.png",
-   "title": "where bottom",
+   "title": "everyone dig for bottom / duggy dig for gold",
    "file": "01_where_bottom.png",
    "w": 1000,
-   "h": 1000
+   "h": 1000,
+   "thumb": "assets/memes/t/01_where_bottom.png"
   },
   {
    "src": "assets/memes/02_still_diggin.png",
    "title": "still diggin",
    "file": "02_still_diggin.png",
    "w": 1000,
-   "h": 1000
+   "h": 1000,
+   "thumb": "assets/memes/t/02_still_diggin.png"
   },
   {
    "src": "assets/memes/03_layers.png",
-   "title": "layers",
+   "title": "the bottom / real bottom / actual bottom / final bottom fr / ok this one is bottom / gold / duggy",
    "file": "03_layers.png",
    "w": 1000,
-   "h": 1000
+   "h": 1000,
+   "thumb": "assets/memes/t/03_layers.png"
   },
   {
    "src": "assets/memes/04_dirty_paws.png",
-   "title": "dirty paws",
+   "title": "paws too dirty (duggy, paws up, SELL button crossed out)",
    "file": "04_dirty_paws.png",
    "w": 1000,
-   "h": 1000
+   "h": 1000,
+   "thumb": "assets/memes/t/04_dirty_paws.png"
   },
   {
    "src": "assets/memes/05_dug_in.png",
    "title": "dug in",
    "file": "05_dug_in.png",
    "w": 1000,
-   "h": 1000
+   "h": 1000,
+   "thumb": "assets/memes/t/05_dug_in.png"
   },
   {
    "src": "assets/memes/06_red_day.png",
-   "title": "red day",
+   "title": "you on red day / duggy on red day / dig day!!",
    "file": "06_red_day.png",
    "w": 1000,
-   "h": 1000
+   "h": 1000,
+   "thumb": "assets/memes/t/06_red_day.png"
   },
   {
    "src": "assets/memes/07_gm.png",
-   "title": "gm",
+   "title": "gm. dug all night / found gold?",
    "file": "07_gm.png",
    "w": 1000,
-   "h": 1000
+   "h": 1000,
+   "thumb": "assets/memes/t/07_gm.png"
   },
   {
    "src": "assets/memes/08_find_hole.png",
-   "title": "find hole",
+   "title": "dig for gold. find hole. / dig hole. find more hole.",
    "file": "08_find_hole.png",
    "w": 1000,
-   "h": 1000
+   "h": 1000,
+   "thumb": "assets/memes/t/08_find_hole.png"
   },
   {
    "src": "assets/memes/09_frens.png",
-   "title": "frens",
+   "title": "frens where is gold / duggy dig and dig no find",
    "file": "09_frens.png",
    "w": 1000,
-   "h": 1000
+   "h": 1000,
+   "thumb": "assets/memes/t/09_frens.png"
   },
   {
    "src": "assets/memes/10_heard_bottom.png",
-   "title": "heard bottom",
+   "title": "he heard u say / \"bottom is in\"",
    "file": "10_heard_bottom.png",
    "w": 1000,
-   "h": 1000
+   "h": 1000,
+   "thumb": "assets/memes/t/10_heard_bottom.png"
+  },
+  {
+   "src": "assets/memes/11_how_started.png",
+   "title": "how it started / how it's going",
+   "file": "11_how_started.png",
+   "w": 1000,
+   "h": 1000,
+   "thumb": "assets/memes/t/11_how_started.png"
+  },
+  {
+   "src": "assets/memes/12_nobody.png",
+   "title": "nobody: / duggy every night:",
+   "file": "12_nobody.png",
+   "w": 1000,
+   "h": 1000,
+   "thumb": "assets/memes/t/12_nobody.png"
+  },
+  {
+   "src": "assets/memes/13_drake.png",
+   "title": "dig for bottom / dig for gold",
+   "file": "13_drake.png",
+   "w": 1000,
+   "h": 1000,
+   "thumb": "assets/memes/t/13_drake.png"
+  },
+  {
+   "src": "assets/memes/14_expanding_brain.png",
+   "title": "buy the bottom / call the bottom / dig to the bottom / dig thru the bottom for gold",
+   "file": "14_expanding_brain.png",
+   "w": 1000,
+   "h": 1000,
+   "thumb": "assets/memes/t/14_expanding_brain.png"
+  },
+  {
+   "src": "assets/memes/15_iceberg.png",
+   "title": "hole / bigger hole / hole under the hole / the bottom (fake) / duggy / gold",
+   "file": "15_iceberg.png",
+   "w": 1000,
+   "h": 1000,
+   "thumb": "assets/memes/t/15_iceberg.png"
+  },
+  {
+   "src": "assets/memes/16_is_this_gold.png",
+   "title": "is this gold?",
+   "file": "16_is_this_gold.png",
+   "w": 1000,
+   "h": 1000,
+   "thumb": "assets/memes/t/16_is_this_gold.png"
+  },
+  {
+   "src": "assets/memes/17_they_dont_know.png",
+   "title": "they dont know im paired with gold",
+   "file": "17_they_dont_know.png",
+   "w": 1000,
+   "h": 1000,
+   "thumb": "assets/memes/t/17_they_dont_know.png"
+  },
+  {
+   "src": "assets/memes/18_starter_pack.png",
+   "title": "duggy starter pack / shovel / pickaxe / gold pan / map / a hole / paws too dirty",
+   "file": "18_starter_pack.png",
+   "w": 1000,
+   "h": 1000,
+   "thumb": "assets/memes/t/18_starter_pack.png"
+  },
+  {
+   "src": "assets/memes/19_found_something.png",
+   "title": "duggy dig / duggy find something / is hole / duggy dig hole",
+   "file": "19_found_something.png",
+   "w": 1000,
+   "h": 1000,
+   "thumb": "assets/memes/t/19_found_something.png"
+  },
+  {
+   "src": "assets/memes/20_exit.png",
+   "title": "u: where exit? / duggy: only dig entrance",
+   "file": "20_exit.png",
+   "w": 1000,
+   "h": 1000,
+   "thumb": "assets/memes/t/20_exit.png"
+  },
+  {
+   "src": "assets/memes/21_yelling.png",
+   "title": "WHERE IS THE BOTTOM / gold.",
+   "file": "21_yelling.png",
+   "w": 1000,
+   "h": 1000,
+   "thumb": "assets/memes/t/21_yelling.png"
+  },
+  {
+   "src": "assets/memes/22_heard_u.png",
+   "title": "anon: bottom is in / duggy heard u",
+   "file": "22_heard_u.png",
+   "w": 1000,
+   "h": 1000,
+   "thumb": "assets/memes/t/22_heard_u.png"
+  },
+  {
+   "src": "assets/memes/23_shiny.png",
+   "title": "shiny?",
+   "file": "23_shiny.png",
+   "w": 1000,
+   "h": 1000,
+   "thumb": "assets/memes/t/23_shiny.png"
+  },
+  {
+   "src": "assets/memes/24_mine_track.png",
+   "title": "u see red chart / duggy see mine track",
+   "file": "24_mine_track.png",
+   "w": 1000,
+   "h": 1000,
+   "thumb": "assets/memes/t/24_mine_track.png"
+  },
+  {
+   "src": "assets/memes/25_map.png",
+   "title": "duggy read map",
+   "file": "25_map.png",
+   "w": 1000,
+   "h": 1000,
+   "thumb": "assets/memes/t/25_map.png"
+  },
+  {
+   "src": "assets/memes/26_gn.png",
+   "title": "gn. tomorrow more hole",
+   "file": "26_gn.png",
+   "w": 1000,
+   "h": 1000,
+   "thumb": "assets/memes/t/26_gn.png"
+  },
+  {
+   "src": "assets/memes/27_checklist.png",
+   "title": "is it bottom? / everyone scared / \"bottom is in\" posts / capitulation / duggy stop diggin",
+   "file": "27_checklist.png",
+   "w": 1000,
+   "h": 1000,
+   "thumb": "assets/memes/t/27_checklist.png"
+  },
+  {
+   "src": "assets/memes/28_roadmap.png",
+   "title": "their roadmap / launch / hype / ??? / profit / duggy roadmap / dig / dig / dig / gold?",
+   "file": "28_roadmap.png",
+   "w": 1000,
+   "h": 1000,
+   "thumb": "assets/memes/t/28_roadmap.png"
+  },
+  {
+   "src": "assets/memes/29_paired_gold.png",
+   "title": "paired with gold. / duggy approve. / sol / gold",
+   "file": "29_paired_gold.png",
+   "w": 1000,
+   "h": 1000,
+   "thumb": "assets/memes/t/29_paired_gold.png"
+  },
+  {
+   "src": "assets/memes/30_under_it.png",
+   "title": "anon: wen bottom? / duggy: already under it",
+   "file": "30_under_it.png",
+   "w": 1000,
+   "h": 1000,
+   "thumb": "assets/memes/t/30_under_it.png"
+  }
+ ],
+ "comics": [
+  {
+   "src": "assets/comics/01_heard_u.png",
+   "title": "duggy heard u: anon at a whiteboard chart: bottom here. / duggy digs through the line from behind the board / anon: ok. bottom here. (lower) / duggy digs through that one too: duggy heard u.",
+   "file": "01_heard_u.png",
+   "w": 1200,
+   "h": 1200,
+   "thumb": "assets/comics/t/01_heard_u.png"
+  },
+  {
+   "src": "assets/comics/02_gm.png",
+   "title": "gm: big kol: gm. holding this one forever. / later: the kol runs off with the bag / big kol: gm. new one. holding this one forever. / duggy: gm. dug all night.",
+   "file": "02_gm.png",
+   "w": 1200,
+   "h": 1200,
+   "thumb": "assets/comics/t/02_gm.png"
+  },
+  {
+   "src": "assets/comics/03_fair_launch.png",
+   "title": "fair launch: anon: fair launch! no insiders!! / early buyers: the same guy in four disguises / the disguises on the floor, everyone gone. anon: oh. / anon: who else is in this one? duggy: worm.",
+   "file": "03_fair_launch.png",
+   "w": 1200,
+   "h": 1200,
+   "thumb": "assets/comics/t/03_fair_launch.png"
+  },
+  {
+   "src": "assets/comics/04_capitulation.png",
+   "title": "final capitulation: anon: this is the final capitulation. / (in a hole) ok THIS is the final capitulation. / (deeper) final final capitulation (real) / (at the bottom of the pit) duggy from a side tunnel: hi. u dig too?",
+   "file": "04_capitulation.png",
+   "w": 1200,
+   "h": 1500,
+   "thumb": "assets/comics/t/04_capitulation.png"
+  },
+  {
+   "src": "assets/comics/05_gold_check.png",
+   "title": "gold check: duggy with his gold pan: gold check. / dirt. / rock. / GOLD!! (tiny)",
+   "file": "05_gold_check.png",
+   "w": 1200,
+   "h": 1200,
+   "thumb": "assets/comics/t/05_gold_check.png"
+  },
+  {
+   "src": "assets/comics/06_drawn_by_hand.png",
+   "title": "drawn by hand: anon: why is ur dog drawn so bad / 'this is good art': a shiny ai coin dog / anon: wait why does it have so many leg / duggy: duggy have right number of leg.",
+   "file": "06_drawn_by_hand.png",
+   "w": 1200,
+   "h": 1200,
+   "thumb": "assets/comics/t/06_drawn_by_hand.png"
+  },
+  {
+   "src": "assets/comics/07_roadmap.png",
+   "title": "roadmap: dev unrolls a giant roadmap scroll: ai agent, game, metaverse, merch, more ai, ??? / anon: duggy where ur roadmap? / duggy holds up a scrap of paper with one hole drawn on it: hole. / later: the roadmap blows away, dev gone. duggy: still diggin.",
+   "file": "07_roadmap.png",
+   "w": 1200,
+   "h": 1500,
+   "thumb": "assets/comics/t/07_roadmap.png"
+  },
+  {
+   "src": "assets/comics/08_found_it.png",
+   "title": "found it: dig. dig. dig. / duggy finds gold: GOLD!! / anon: u found gold!! u can stop now!! duggy: stop? / duggy drops it back in the hole: put back. find again.",
+   "file": "08_found_it.png",
+   "w": 1200,
+   "h": 1200,
+   "thumb": "assets/comics/t/08_found_it.png"
+  },
+  {
+   "src": "assets/comics/09_trenches.png",
+   "title": "the trenches: anon: i've been in the trenches for weeks / duggy: duggy too!! / anon: everything rugs. every dev sells. it's horrible. / duggy: duggy love trench. so much dirt.",
+   "file": "09_trenches.png",
+   "w": 1200,
+   "h": 1200,
+   "thumb": "assets/comics/t/09_trenches.png"
+  },
+  {
+   "src": "assets/comics/10_only_gold.png",
+   "title": "paired with gold: anon: what's it paired with? the usual? duggy: no. / anon: stables? duggy: no. / anon: vibes?? duggy: no. / duggy holding a nugget: duggy only accept gold.",
+   "file": "10_only_gold.png",
+   "w": 1200,
+   "h": 1200,
+   "thumb": "assets/comics/t/10_only_gold.png"
   }
  ],
  "threads": [
@@ -86,38 +340,354 @@ window.DUGGY = {
    "title": "greentext",
    "file": "01_greentext.png",
    "w": 760,
-   "h": 711
+   "h": 711,
+   "thumb": "assets/threads/t/01_greentext.png"
   },
   {
    "src": "assets/threads/02_bottom_signal.png",
    "title": "bottom signal",
    "file": "02_bottom_signal.png",
    "w": 760,
-   "h": 900
+   "h": 900,
+   "thumb": "assets/threads/t/02_bottom_signal.png"
   },
   {
    "src": "assets/threads/03_mfw.png",
    "title": "mfw",
    "file": "03_mfw.png",
    "w": 760,
-   "h": 545
+   "h": 545,
+   "thumb": "assets/threads/t/03_mfw.png"
   },
   {
    "src": "assets/threads/04_what_dig.png",
    "title": "what dig",
    "file": "04_what_dig.png",
    "w": 760,
-   "h": 794
+   "h": 794,
+   "thumb": "assets/threads/t/04_what_dig.png"
   },
   {
    "src": "assets/threads/05_post_duggy.png",
    "title": "post duggy",
    "file": "05_post_duggy.png",
    "w": 760,
-   "h": 1042
+   "h": 1042,
+   "thumb": "assets/threads/t/05_post_duggy.png"
   }
  ],
- "stickers": [],
- "gifs": [],
- "videos": []
+ "stickers": [
+  {
+   "src": "assets/stickers/01_duggy.png",
+   "title": "duggy",
+   "file": "01_duggy.png",
+   "w": 512,
+   "h": 512
+  },
+  {
+   "src": "assets/stickers/02_still_diggin.png",
+   "title": "still diggin",
+   "file": "02_still_diggin.png",
+   "w": 512,
+   "h": 512
+  },
+  {
+   "src": "assets/stickers/03_dug_in.png",
+   "title": "dug in",
+   "file": "03_dug_in.png",
+   "w": 512,
+   "h": 512
+  },
+  {
+   "src": "assets/stickers/04_dig_day.png",
+   "title": "dig day",
+   "file": "04_dig_day.png",
+   "w": 512,
+   "h": 512
+  },
+  {
+   "src": "assets/stickers/05_paws_too_dirty.png",
+   "title": "paws too dirty",
+   "file": "05_paws_too_dirty.png",
+   "w": 512,
+   "h": 512
+  },
+  {
+   "src": "assets/stickers/06_duggy_heard_u.png",
+   "title": "duggy heard u",
+   "file": "06_duggy_heard_u.png",
+   "w": 512,
+   "h": 512
+  },
+  {
+   "src": "assets/stickers/07_gm.png",
+   "title": "gm",
+   "file": "07_gm.png",
+   "w": 512,
+   "h": 512
+  },
+  {
+   "src": "assets/stickers/08_gn.png",
+   "title": "gn",
+   "file": "08_gn.png",
+   "w": 512,
+   "h": 512
+  },
+  {
+   "src": "assets/stickers/09_duggy_go_look.png",
+   "title": "duggy go look",
+   "file": "09_duggy_go_look.png",
+   "w": 512,
+   "h": 512
+  },
+  {
+   "src": "assets/stickers/10_more_hole.png",
+   "title": "more hole",
+   "file": "10_more_hole.png",
+   "w": 512,
+   "h": 512
+  },
+  {
+   "src": "assets/stickers/11_found_gold.png",
+   "title": "found gold",
+   "file": "11_found_gold.png",
+   "w": 512,
+   "h": 512
+  },
+  {
+   "src": "assets/stickers/12_gold.png",
+   "title": "gold?",
+   "file": "12_gold.png",
+   "w": 512,
+   "h": 512
+  },
+  {
+   "src": "assets/stickers/13_shiny.png",
+   "title": "shiny",
+   "file": "13_shiny.png",
+   "w": 512,
+   "h": 512
+  },
+  {
+   "src": "assets/stickers/14_pickaxe.png",
+   "title": "pickaxe",
+   "file": "14_pickaxe.png",
+   "w": 512,
+   "h": 512
+  },
+  {
+   "src": "assets/stickers/15_nugget.png",
+   "title": "nugget",
+   "file": "15_nugget.png",
+   "w": 512,
+   "h": 512
+  },
+  {
+   "src": "assets/stickers/16_kek.png",
+   "title": "kek",
+   "file": "16_kek.png",
+   "w": 512,
+   "h": 512
+  },
+  {
+   "src": "assets/stickers/17_fren.png",
+   "title": "fren",
+   "file": "17_fren.png",
+   "w": 512,
+   "h": 512
+  },
+  {
+   "src": "assets/stickers/18_shovel.png",
+   "title": "shovel",
+   "file": "18_shovel.png",
+   "w": 512,
+   "h": 512
+  },
+  {
+   "src": "assets/stickers/19_dig_for_gold.png",
+   "title": "dig for gold",
+   "file": "19_dig_for_gold.png",
+   "w": 512,
+   "h": 512
+  },
+  {
+   "src": "assets/stickers/20_wen_gold.png",
+   "title": "wen gold",
+   "file": "20_wen_gold.png",
+   "w": 512,
+   "h": 512
+  }
+ ],
+ "gifs": [
+  {
+   "src": "assets/gifs/01_dig_loop.gif",
+   "title": "dig loop",
+   "file": "01_dig_loop.gif",
+   "alt": "Duggy is chest-deep in his hole, scooping with both paws and flinging dirt out on both sides. Every few seconds a little gold nugget flies out with the dirt.",
+   "w": 480,
+   "h": 480,
+   "thumb": "assets/gifs/t/01_dig_loop.png",
+   "mp4": "assets/gifs/01_dig_loop.mp4"
+  },
+  {
+   "src": "assets/gifs/02_pop_out.gif",
+   "title": "pop out",
+   "file": "02_pop_out.gif",
+   "alt": "An empty dirt hole rumbles, then Duggy shoots out of it in a spray of dirt, lands with a squash and throws both paws up.",
+   "w": 480,
+   "h": 480,
+   "thumb": "assets/gifs/t/02_pop_out.png",
+   "mp4": "assets/gifs/02_pop_out.mp4"
+  },
+  {
+   "src": "assets/gifs/03_sink_back.gif",
+   "title": "sink back",
+   "file": "03_sink_back.gif",
+   "alt": "Duggy looks left, looks right, then sinks straight back down into his hole. A clump of dirt flies out a moment later: he is still diggin.",
+   "w": 480,
+   "h": 480,
+   "thumb": "assets/gifs/t/03_sink_back.png",
+   "mp4": "assets/gifs/03_sink_back.mp4"
+  },
+  {
+   "src": "assets/gifs/04_peek.gif",
+   "title": "peek",
+   "file": "04_peek.gif",
+   "alt": "Only Duggy's ears and googly eyes poke up over the edge of his hole. He looks left, looks right, stares at you, then ducks back down.",
+   "w": 480,
+   "h": 480,
+   "thumb": "assets/gifs/t/04_peek.png",
+   "mp4": "assets/gifs/04_peek.mp4"
+  },
+  {
+   "src": "assets/gifs/05_gm.gif",
+   "title": "gm. dug all night",
+   "file": "05_gm.gif",
+   "alt": "Sunrise over a field. Duggy pops out of his hole with paws up: \"gm. dug all night\".",
+   "w": 480,
+   "h": 480,
+   "thumb": "assets/gifs/t/05_gm.png",
+   "mp4": "assets/gifs/05_gm.mp4"
+  },
+  {
+   "src": "assets/gifs/06_gn.gif",
+   "title": "gn",
+   "file": "06_gn.gif",
+   "alt": "Night. Duggy sinks into his hole and pulls the dirt pile over himself like a blanket; one ear sticks out and little z's float up.",
+   "w": 480,
+   "h": 480,
+   "thumb": "assets/gifs/t/06_gn.png",
+   "mp4": "assets/gifs/06_gn.mp4"
+  },
+  {
+   "src": "assets/gifs/07_tongue_wag.gif",
+   "title": "tongue wag",
+   "file": "07_tongue_wag.gif",
+   "alt": "Close-up of Duggy's dumb happy face, tongue flapping side to side.",
+   "w": 480,
+   "h": 480,
+   "thumb": "assets/gifs/t/07_tongue_wag.png",
+   "mp4": "assets/gifs/07_tongue_wag.mp4"
+  },
+  {
+   "src": "assets/gifs/08_still_diggin.gif",
+   "title": "still diggin",
+   "file": "08_still_diggin.gif",
+   "alt": "Duggy keeps digging in his hole, dirt flying everywhere, under the words \"still diggin\".",
+   "w": 480,
+   "h": 480,
+   "thumb": "assets/gifs/t/08_still_diggin.png",
+   "mp4": "assets/gifs/08_still_diggin.mp4"
+  },
+  {
+   "src": "assets/gifs/09_chart_in_hole.gif",
+   "title": "chart go in duggy hole",
+   "file": "09_chart_in_hole.gif",
+   "alt": "A red chart line crashes down the screen and gets sucked straight into Duggy's hole next to him. He looks down at it: \"chart go in duggy hole\". Then he keeps digging.",
+   "w": 480,
+   "h": 480,
+   "thumb": "assets/gifs/t/09_chart_in_hole.png",
+   "mp4": "assets/gifs/09_chart_in_hole.mp4"
+  },
+  {
+   "src": "assets/gifs/10_derp.gif",
+   "title": "?",
+   "file": "10_derp.gif",
+   "alt": "Close-up of Duggy tilting his head one way, then the other, googly eyes pointing in random directions. A \"?\" pops up.",
+   "w": 480,
+   "h": 480,
+   "thumb": "assets/gifs/t/10_derp.png",
+   "mp4": "assets/gifs/10_derp.mp4"
+  },
+  {
+   "src": "assets/gifs/11_paws_too_dirty.gif",
+   "title": "paws too dirty",
+   "file": "11_paws_too_dirty.gif",
+   "alt": "Duggy stands with both filthy paws in the air, shaking them; dirt flies off. Next to him a red SELL button sits crossed out: \"paws too dirty\".",
+   "w": 480,
+   "h": 480,
+   "thumb": "assets/gifs/t/11_paws_too_dirty.png",
+   "mp4": "assets/gifs/11_paws_too_dirty.mp4"
+  },
+  {
+   "src": "assets/gifs/12_dig_dig_dig.gif",
+   "title": "dig dig dig",
+   "file": "12_dig_dig_dig.gif",
+   "alt": "Duggy digs at double speed with the camera shaking, dirt everywhere, as the words \"dig dig dig\" stack up.",
+   "w": 480,
+   "h": 480,
+   "thumb": "assets/gifs/t/12_dig_dig_dig.png",
+   "mp4": "assets/gifs/12_dig_dig_dig.mp4"
+  },
+  {
+   "src": "assets/gifs/13_found_gold.gif",
+   "title": "found gold?",
+   "file": "13_found_gold.gif",
+   "alt": "Duggy digs, dips down, and yanks a shiny gold nugget up out of the hole. His eyes go wide and sparkly: \"found gold?\"",
+   "w": 480,
+   "h": 480,
+   "thumb": "assets/gifs/t/13_found_gold.png",
+   "mp4": "assets/gifs/13_found_gold.mp4"
+  },
+  {
+   "src": "assets/gifs/14_more_hole.gif",
+   "title": "more hole.",
+   "file": "14_more_hole.gif",
+   "alt": "Duggy dips and pulls his paw up out of the hole. It is just a clump of dirt. He stares at it: \"more hole.\" Then he goes back to digging.",
+   "w": 480,
+   "h": 480,
+   "thumb": "assets/gifs/t/14_more_hole.png",
+   "mp4": "assets/gifs/14_more_hole.mp4"
+  },
+  {
+   "src": "assets/gifs/15_pickaxe.gif",
+   "title": "pickaxe",
+   "file": "15_pickaxe.gif",
+   "alt": "Duggy winds up a pickaxe and slams it down into his hole: the camera jolts, dirt and a gold nugget burst out, then he winds up again.",
+   "w": 480,
+   "h": 480,
+   "thumb": "assets/gifs/t/15_pickaxe.png",
+   "mp4": "assets/gifs/15_pickaxe.mp4"
+  }
+ ],
+ "videos": [
+  {
+   "src": "assets/videos/duggy-trailer.mp4",
+   "file": "duggy-trailer.mp4",
+   "title": "duggy trailer",
+   "poster": "assets/videos/duggy-trailer-poster.jpg",
+   "vertical": false,
+   "mb": 2.5
+  },
+  {
+   "src": "assets/videos/duggy-trailer-916.mp4",
+   "file": "duggy-trailer-916.mp4",
+   "title": "duggy trailer 916",
+   "poster": "assets/videos/duggy-trailer-poster.jpg",
+   "vertical": true,
+   "mb": 2.4
+  }
+ ],
+ "reels": [],
+ "article": "assets/article-cover.jpg"
 };

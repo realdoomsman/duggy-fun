@@ -64,36 +64,54 @@ def pick(d, *keys):
     return ""
 
 
-def images(section, text_keys=("caption", "text", "title", "alt")):
-    """[{src, title}] for an image folder: manifest order first, then any extra image files (sorted)."""
+def images(section, text_keys=("caption", "text", "title", "alt"), thumb_w=480):
+    """[{src, title}] for an image folder: manifest order first, then extra numbered image files (any image if there's
+    no manifest). un-numbered extras next to a manifest (pack icons etc) are skipped."""
     folder = KIT / section
     if not folder.is_dir():
         return []
     entries, seen = [], set()
-    for d in load_manifest(folder):
+    manifest = load_manifest(folder)
+    for d in manifest:
         name = Path(pick(d, "file", "src", "png", "image", "path")).name
         if name and (folder / name).is_file() and name not in seen:
             seen.add(name)
             entries.append((folder / name, pick(d, *text_keys)))
     for f in sorted(folder.iterdir()):
-        if f.suffix.lower() in IMG and f.name not in seen and not SKIP.search(f.stem):
+        if f.suffix.lower() in IMG and f.name not in seen and not SKIP.search(f.stem) and (not manifest or f.name[0].isdigit()):
             seen.add(f.name)
             entries.append((f, ""))
     sync([f for f, _ in entries], ASSETS / section)
-    out = []
+    thumbs = ASSETS / section / "t"
+    thumbs.mkdir(exist_ok=True)
+    out, keep = [], set()
     for f, text in entries:
         with Image.open(f) as im:
             w, h = im.size
-        out.append({"src": rel(ASSETS / section / f.name), "title": text or title_from(f.name),
-                    "file": f.name, "w": w, "h": h})
+            item = {"src": rel(ASSETS / section / f.name), "title": text or title_from(f.name),
+                    "file": f.name, "w": w, "h": h}
+            if w > thumb_w + 40 and f.suffix.lower() != ".gif":
+                t = thumbs / (f.stem + ".png")
+                keep.add(t.name)
+                if not t.exists() or t.stat().st_mtime < f.stat().st_mtime:
+                    tm = im.convert("RGBA")
+                    tm.thumbnail((thumb_w, thumb_w * h // w), Image.LANCZOS)
+                    if tm.getchannel("A").getextrema()[0] < 255:
+                        tm.save(t, optimize=True)
+                    else:
+                        tm.convert("RGB").quantize(96, dither=Image.NONE).save(t, optimize=True)
+                item["thumb"] = rel(t)
+        out.append(item)
+    for t in thumbs.iterdir():
+        if t.name not in keep:
+            t.unlink()
     return out
-
 
 def gifs():
     folder = KIT / "gifs"
     if not folder.is_dir():
         return []
-    entries, seen = [], set()
+    entries, seen, alts = [], set(), {}
     for d in load_manifest(folder):
         g = Path(pick(d, "gif", "file", "src")).name
         if not g or not (folder / g).is_file() or g in seen:
@@ -103,6 +121,7 @@ def gifs():
             mp4 = Path(g).stem + ".mp4"
         seen.add(g)
         entries.append((g, mp4 if mp4 and (folder / mp4).is_file() else "", pick(d, "text", "caption", "title")))
+        alts[g] = pick(d, "alt", "description")
     for f in sorted(folder.glob("*.gif")):
         if f.name not in seen and not SKIP.search(f.stem):
             mp4 = f.stem + ".mp4"
@@ -110,12 +129,68 @@ def gifs():
     files = [folder / g for g, _, _ in entries] + [folder / m for _, m, _ in entries if m]
     sync(files, ASSETS / "gifs")
     out = []
+    thumbs = ASSETS / "gifs" / "t"
+    thumbs.mkdir(exist_ok=True)
+    keep = set()
     for g, mp4, text in entries:
-        item = {"src": f"assets/gifs/{g}", "title": text or title_from(g), "file": g}
+        item = {"src": f"assets/gifs/{g}", "title": text or title_from(g), "file": g, "alt": alts.get(g, "")}
+        # still first frame for the grid (the gif itself only loads on hover / in the lightbox)
+        t = thumbs / (Path(g).stem + ".png")
+        keep.add(t.name)
+        with Image.open(folder / g) as im:
+            item["w"], item["h"] = im.size
+            if not t.exists() or t.stat().st_mtime < (folder / g).stat().st_mtime:
+                im.seek(0)
+                fr = im.convert("RGB")
+                fr.thumbnail((360, 360), Image.NEAREST)
+                fr.quantize(64, dither=Image.NONE).save(t, optimize=True)
+        item["thumb"] = rel(t)
         if mp4:
             item["mp4"] = f"assets/gifs/{mp4}"
         out.append(item)
+    for t in thumbs.iterdir():
+        if t.name not in keep:
+            t.unlink()
     return out
+
+
+def reels():
+    """videos/reels/*.mp4 (+ same-stem poster .jpg/.png, manifest.json [{file, caption, length_s}])."""
+    folder = KIT / "videos" / "reels"
+    if not folder.is_dir():
+        return []
+    meta = {Path(pick(d, "file", "mp4", "src")).name: d for d in load_manifest(folder)}
+    order = [n for n in meta if (folder / n).is_file()] + sorted(p.name for p in folder.glob("*.mp4") if p.name not in meta)
+    out, files = [], []
+    for name in order:
+        v = folder / name
+        d = meta.get(name, {})
+        poster = Path(pick(d, "poster", "jpg", "image")).name
+        poster = folder / poster if poster and (folder / poster).is_file() else next(
+            (folder / (v.stem + ext) for ext in (".jpg", ".jpeg", ".png", "-poster.jpg", "-poster.png") if (folder / (v.stem + ext)).is_file()), None)
+        files.append(v)
+        if poster:
+            files.append(poster)
+        length = d.get("length_s")
+        out.append({"src": f"assets/reels/{v.name}", "file": v.name, "title": pick(d, "caption", "text", "title") or title_from(v.name),
+                    "poster": f"assets/reels/{poster.name}" if poster else "",
+                    "length": round(float(length)) if isinstance(length, (int, float)) else None,
+                    "mb": round(v.stat().st_size / 1e6, 1)})
+    sync(files, ASSETS / "reels")
+    return out
+
+
+def article():
+    cover = KIT / "x" / "article-img" / "cover.png"
+    if not cover.is_file():
+        return ""
+    dest = ASSETS / "article-cover.jpg"
+    if not dest.exists() or dest.stat().st_mtime < cover.stat().st_mtime:
+        with Image.open(cover) as im:
+            im = im.convert("RGB")
+            im.thumbnail((900, 900), Image.LANCZOS)
+            im.save(dest, quality=86, optimize=True)
+    return rel(dest)
 
 
 def videos():
@@ -160,15 +235,18 @@ def main():
     data = {
         "brand": brand(),
         "memes": images("memes"),
+        "comics": images("comics", thumb_w=960),
         "threads": images("threads"),
         "stickers": images("stickers", ("text", "caption", "title", "alt")),
         "gifs": gifs(),
         "videos": videos(),
+        "reels": reels(),
+        "article": article(),
     }
     js = "// generated by build.py. do not edit by hand; re-run python build.py\nwindow.DUGGY = " + \
         json.dumps(data, indent=1, ensure_ascii=False) + ";\n"
     (ASSETS / "manifest.js").write_text(js, encoding="utf-8")
-    print("built assets/manifest.js:", ", ".join(f"{k} {len(v)}" for k, v in data.items()))
+    print("built assets/manifest.js:", ", ".join(f"{k} {len(v) if isinstance(v, (list, dict)) else repr(v)}" for k, v in data.items()))
 
 
 if __name__ == "__main__":
