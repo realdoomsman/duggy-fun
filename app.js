@@ -252,7 +252,12 @@ function showLB() {
   const media = $("#lb-media");
   media.textContent = "";
   media.classList.toggle("chk", LB.kind === "stickers");
-  media.append(el("img", { src: it.src, alt: it.alt || it.title, width: it.w, height: it.h }));
+  if (LB.kind === "gifs" && it.play) { // light h264 loop instead of the heavy .gif (the gif stays the download)
+    const v = el("video", { src: it.play, poster: it.thumb || null, loop: true, muted: true, playsinline: true, autoplay: !REDUCED,
+      controls: REDUCED, width: it.w, height: it.h, "aria-label": it.alt || it.title });
+    v.muted = true;
+    media.append(v);
+  } else media.append(el("img", { src: it.src, alt: it.alt || it.title, width: it.w, height: it.h }));
   $("#lb-title").textContent = it.title;
   $("#lb-count").textContent = `${LB.i + 1} / ${LB.list.length}`;
   const dl = $("#lb-dl");
@@ -284,13 +289,14 @@ document.addEventListener("keydown", (e) => {
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 });
-let lbX = null;
-$("#lb-media").addEventListener("touchstart", (e) => { lbX = e.touches[0].clientX; }, { passive: true });
+// phones: swipe sideways = next / previous (a mostly-vertical swipe is ignored)
+let lbT = null;
+$("#lb-media").addEventListener("touchstart", (e) => { lbT = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
 $("#lb-media").addEventListener("touchend", (e) => {
-  if (lbX == null) return;
-  const dx = e.changedTouches[0].clientX - lbX;
-  lbX = null;
-  if (Math.abs(dx) > 50 && LB.list.length > 1) stepLB(dx < 0 ? 1 : -1);
+  if (!lbT) return;
+  const dx = e.changedTouches[0].clientX - lbT.x, dy = e.changedTouches[0].clientY - lbT.y;
+  lbT = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && LB.list.length > 1) stepLB(dx < 0 ? 1 : -1);
 });
 
 function gallery(kind, grid) {
@@ -300,11 +306,22 @@ function gallery(kind, grid) {
     const tile = el("button", { class: "tile", type: "button", "aria-label": `${it.title}: look big` }, [img, el("span", { class: "cap", text: it.title })]);
     tile.addEventListener("click", () => openLB(list, i, kind, tile));
     const cell = el("div", { class: "cell" }, [tile]);
-    if (kind === "gifs") { // still frame in the grid, the real gif only when u point at it
-      const play = () => { img.src = it.src; };
-      const stop = () => { img.src = it.thumb || it.src; };
+    if (kind === "gifs" && it.play && !REDUCED) { // still frame in the grid; the light loop plays only while u point at it
+      let vid = null;
+      const play = (e) => {
+        if (e && e.pointerType === "touch") return; // phones: a tap opens it big instead
+        if (!vid) {
+          vid = el("video", { src: it.play, poster: img.src, muted: true, loop: true, playsinline: true, width: it.w, height: it.h, "aria-hidden": "true" });
+          vid.muted = true;
+          img.after(vid);
+        }
+        img.hidden = true;
+        vid.hidden = false;
+        vid.play().catch(() => {});
+      };
+      const stop = () => { if (vid) { vid.pause(); vid.hidden = true; img.hidden = false; } };
       tile.addEventListener("pointerenter", play);
-      tile.addEventListener("focus", play);
+      tile.addEventListener("focus", () => { if (tile.matches(":focus-visible")) play(); }); // keyboard only, not a tap
       tile.addEventListener("pointerleave", stop);
       tile.addEventListener("blur", stop);
     }
@@ -314,6 +331,7 @@ function gallery(kind, grid) {
 }
 
 ["memes", "comics", "threads", "stickers", "gifs"].forEach((k) => gallery(k, $(`#${k}-grid`)));
+if (matchMedia("(hover: none)").matches) $("#gifs .sub").textContent = "for the replies. tap one to play it.";
 
 // tv: trailer + reels
 (() => {
@@ -324,7 +342,13 @@ function gallery(kind, grid) {
   if (main) {
     $("#trailer").hidden = false;
     const body = $("#video-body");
-    const v = el("video", { controls: true, playsinline: true, preload: "none", src: main.src, poster: main.poster || null, width: 1080, height: 1080 });
+    const v = el("video", { controls: true, playsinline: true, preload: "none", src: main.src, width: 1080, height: 1080, "aria-label": "duggy trailer" });
+    if (main.poster) { // poster only once the player gets close, so it's not part of the first load
+      const io = "IntersectionObserver" in window && new IntersectionObserver((es) => {
+        if (es.some((e) => e.isIntersecting)) { io.disconnect(); v.poster = main.poster; }
+      }, { rootMargin: "600px 0px" });
+      if (io) io.observe($("#tv")); else v.poster = main.poster; // the section: the player is clip-path'd until dug open
+    }
     v.textContent = "ur browser can't play this. save it below.";
     body.append(v);
     body.after(el("div", { class: "video-bar" }, [
@@ -334,25 +358,28 @@ function gallery(kind, grid) {
   if (shelfItems.length) {
     const shelf = $("#reels");
     shelf.hidden = false;
-    for (const r of shelfItems) {
+    shelfItems.forEach((r, n) => {
       const frame = el("div", { class: "frame916" });
-      const btn = el("button", { class: "play", type: "button", "aria-label": `play: ${r.title}` }, [
-        r.poster ? el("img", { src: r.poster, alt: "", loading: "lazy", width: 1080, height: 1920 }) : null,
+      const about = r.alt ? el("p", { class: "vh", id: `reel-about-${n}`, text: r.alt }) : null;
+      const btn = el("button", { class: "play", type: "button", "aria-label": `play: ${r.title}`, "aria-describedby": about && about.id }, [
+        r.poster ? el("img", { src: r.poster, alt: "", loading: "lazy", decoding: "async", width: 1080, height: 1920 }) : null,
         el("span", { text: "play" }),
       ]);
       btn.addEventListener("click", () => { // no autoplay until u press it, then with sound
         $$("#reels video").forEach((v) => v.pause());
-        const v = el("video", { controls: true, playsinline: true, src: r.src, poster: r.poster || null });
+        const v = el("video", { controls: true, playsinline: true, src: r.src, poster: r.poster || null, "aria-label": r.title, "aria-describedby": about && about.id });
         btn.replaceWith(v);
+        v.focus();
         v.play().catch(() => {});
       });
       frame.append(btn);
       shelf.append(el("div", { class: "reel" }, [
         el("div", { class: "win" }, [frame]),
         el("p", { text: r.title + (r.length ? ` (${r.length}s)` : "") }),
+        about,
         el("a", { class: "btn tiny", href: r.src, download: r.file, text: `save mp4${r.mb ? ` (${r.mb} mb)` : ""}` }),
       ]));
-    }
+    });
   }
   $("#tv-sub").textContent = main && shelfItems.length ? "the trailer, and tall ones for ur phone." : main ? "the trailer." : "tall ones for ur phone.";
   $(".tv").classList.toggle("both", !!(main && shelfItems.length));
@@ -880,7 +907,8 @@ if (!REDUCED) setInterval(() => document.documentElement.classList.toggle("boil-
     }
     if (it) {
       const l = local(it, p), { hw, hh } = box(it);
-      if (Math.abs(l.x - hw) < 36 && Math.abs(l.y - hh) < 36) {
+      const tol = e.pointerType === "touch" ? Math.max(36, (22 * S) / cv.clientWidth) : 36; // ~22 css px for a finger on a phone-sized canvas
+      if (Math.abs(l.x - hw) < tol && Math.abs(l.y - hh) < tol) {
         drag = { mode: "scale", d0: Math.hypot(p.x - it.x, p.y - it.y), s0: it.s };
         return;
       }
@@ -986,12 +1014,18 @@ if (!REDUCED) setInterval(() => document.documentElement.classList.toggle("boil-
     }
   });
 
-  (async () => {
+  // first scene loads when the maker gets close, not on page load
+  const boot = async () => {
     await setBg("field");
     buildText();
     const first = sprites.find((s) => /arms-up/.test(s.src)) || sprites[0];
     if (first) await addItem(first.src, { x: 500, y: 590, s: 1 });
     await addItem("img/nugget-1.png", { x: 800, y: 800, s: 0.35, rot: 0.2 });
     select(-1);
-  })();
+  };
+  if (!("IntersectionObserver" in window)) boot();
+  else {
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); boot(); } }, { rootMargin: "800px 0px" });
+    io.observe($("#maker")); // not the canvas: it sits in a clip-path'd .dig-in block until that's dug open
+  }
 })();
