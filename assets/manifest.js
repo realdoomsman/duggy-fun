@@ -688,6 +688,87 @@ window.DUGGY = {
    "mb": 2.4
   }
  ],
- "reels": [],
+ "reels": [
+  {
+   "src": "assets/reels/01_where_bottom.mp4",
+   "file": "01_where_bottom.mp4",
+   "title": "pov: u ask duggy where the bottom is. duggy go look. $DUGGY",
+   "poster": "assets/reels/01_where_bottom.jpg",
+   "length": 16,
+   "mb": 2.9
+  },
+  {
+   "src": "assets/reels/02_gold_pair.mp4",
+   "file": "02_gold_pair.mp4",
+   "title": "duggy explains the gold pair. class over. still diggin. $DUGGY",
+   "poster": "assets/reels/02_gold_pair.jpg",
+   "length": 22,
+   "mb": 2.2
+  },
+  {
+   "src": "assets/reels/03_day_one.mp4",
+   "file": "03_day_one.mp4",
+   "title": "day one of digging for gold. found: dirt. $DUGGY",
+   "poster": "assets/reels/03_day_one.jpg",
+   "length": 13,
+   "mb": 2.5
+  },
+  {
+   "src": "assets/reels/04_day_two.mp4",
+   "file": "04_day_two.mp4",
+   "title": "day two of digging for gold. found someone's bottom. it was not the bottom. $DUGGY",
+   "poster": "assets/reels/04_day_two.jpg",
+   "length": 13,
+   "mb": 2.3
+  },
+  {
+   "src": "assets/reels/05_day_three.mp4",
+   "file": "05_day_three.mp4",
+   "title": "day three of digging for gold. found gold. is small. still diggin. $DUGGY",
+   "poster": "assets/reels/05_day_three.jpg",
+   "length": 14,
+   "mb": 2.0
+  },
+  {
+   "src": "assets/reels/06_every_red_day.mp4",
+   "file": "06_every_red_day.mp4",
+   "title": "every red day. the timeline vs duggy. dig day. $DUGGY",
+   "poster": "assets/reels/06_every_red_day.jpg",
+   "length": 12,
+   "mb": 2.4
+  },
+  {
+   "src": "assets/reels/07_nugget_hole.mp4",
+   "file": "07_nugget_hole.mp4",
+   "title": "duggy finds a nugget (it's another hole). $DUGGY",
+   "poster": "assets/reels/07_nugget_hole.jpg",
+   "length": 11,
+   "mb": 1.5
+  },
+  {
+   "src": "assets/reels/08_bottom_is_in.mp4",
+   "file": "08_bottom_is_in.mp4",
+   "title": "someone said bottom is in. duggy heard u. $DUGGY",
+   "poster": "assets/reels/08_bottom_is_in.jpg",
+   "length": 10,
+   "mb": 2.7
+  },
+  {
+   "src": "assets/reels/09_how_deep.mp4",
+   "file": "09_how_deep.mp4",
+   "title": "how deep is the bottom? no bottom. only duggy. $DUGGY",
+   "poster": "assets/reels/09_how_deep.jpg",
+   "length": 22,
+   "mb": 9.6
+  },
+  {
+   "src": "assets/reels/10_gm_dug_all_night.mp4",
+   "file": "10_gm_dug_all_night.mp4",
+   "title": "gm. dug all night. $DUGGY",
+   "poster": "assets/reels/10_gm_dug_all_night.jpg",
+   "length": 14,
+   "mb": 2.8
+  }
+ ],
  "article": "assets/article-cover.jpg"
 };

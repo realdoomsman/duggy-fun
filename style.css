@@ -312,7 +312,7 @@ legend { padding: 0 6px; font-weight: 700; }
   .paint-body { flex-direction: column; }
   .toolbox { grid-template-columns: repeat(4, 56px); justify-content: center; padding: 6px 6px 10px;
     background: url(img/line-h.png) repeat-x left bottom / 300px 5px; }
-  .dig-area { flex: none; height: 460px; }
+  .dig-area { flex: none; height: 520px; }
   .hero h1 { font-size: 26px; }
   .swatches { grid-template-columns: repeat(14, minmax(0, 1fr)); flex: 1; gap: 2px; }
   .swatches button { width: auto; }

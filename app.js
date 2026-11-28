@@ -587,11 +587,15 @@ for (const sec of $$("[data-section]")) {
     if (t - crumbT > 45) { crumbT = t; crumbs(area, p.x * PX, p.y * PX, 2); }
     SND.dig();
   };
+  // touch: wait for a sideways move before digging, so a vertical swipe just scrolls (css touch-action: pan-y)
+  let started = false;
   cv.addEventListener("pointerdown", (e) => {
     if (e.button > 0) return;
     cv.setPointerCapture(e.pointerId);
     down = pos(e);
     strokeLen = 0;
+    started = e.pointerType !== "touch";
+    if (!started) return;
     dig(down.x, down.y, R[tool]);
     fling(down);
     queueCheck();
@@ -599,20 +603,32 @@ for (const sec of $$("[data-section]")) {
   cv.addEventListener("pointermove", (e) => {
     if (!down) return;
     const p = pos(e);
+    if (!started) {
+      const dx = Math.abs(p.x - down.x), dy = Math.abs(p.y - down.y);
+      if (dx + dy < 3) return;
+      if (dy > dx) { down = null; return; } // that's a scroll, not a dig
+      started = true;
+    }
     digLine(down, p, R[tool]);
     strokeLen += Math.hypot(p.x - down.x, p.y - down.y);
     down = p;
     fling(p);
     queueCheck();
   });
-  const end = () => {
+  const end = (e) => {
     if (!down) return;
+    if (!started && e.type === "pointerup") { // a plain tap on a phone digs one hole
+      started = true;
+      dig(down.x, down.y, R[tool]);
+      fling(down);
+    }
     down = null;
+    if (!started) return;
     check();
     holes++;
     store.set("holes", holes);
     show();
-    if (ready && dugCount / (W * H) > 0.85) say("no bottom. more hole. (bucket = more dirt)");
+    if (ready && dugCount / (W * H) > 0.95) say("no bottom. more hole. (bucket = more dirt)");
     else if (holes % 6 === 0 && strokeLen > 10) say(pick(SAY_DIG));
   };
   cv.addEventListener("pointerup", end);
