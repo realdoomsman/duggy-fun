@@ -759,7 +759,7 @@ window.DUGGY = {
    "title": "how deep is the bottom? no bottom. only duggy. $DUGGY",
    "poster": "assets/reels/09_how_deep.jpg",
    "length": 22,
-   "mb": 9.6
+   "mb": 9.8
   },
   {
    "src": "assets/reels/10_gm_dug_all_night.mp4",
