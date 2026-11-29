@@ -1,8 +1,8 @@
 // ---- edit these when the coin is live ----
 const CONFIG = {
-  ca: "", // $DUGGY mint address. empty = "still diggin. soon." and everything that needs it stays off
-  pair: { name: "PAX Gold", ticker: "PAXG", mint: "5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW" }, // gold token the pool trades against
-  links: { buy: "", chart: "", x: "https://x.com/duggyfun", telegram: "", stickers: "https://t.me/addstickers/duggyfun", article: "" }, // full https:// urls. empty = button stays off
+  ca: "9arrRUs5uktFsVBfjjaryXv7QjnP5BmtEdj6evXecsXA", // $DUGGY mint address. empty = "still diggin. soon." and everything that needs it stays off
+  pair: { name: "Gold xStock", ticker: "GLDx", mint: "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re" }, // gold token the pool trades against
+  links: { buy: "https://pump.fun/coin/9arrRUs5uktFsVBfjjaryXv7QjnP5BmtEdj6evXecsXA", chart: "https://dexscreener.com/solana/9arrRUs5uktFsVBfjjaryXv7QjnP5BmtEdj6evXecsXA", x: "https://x.com/duggyfun", telegram: "", stickers: "https://t.me/addstickers/duggyfun", article: "https://x.com/i/article/2126734735057760256" }, // full https:// urls. empty = button stays off
 };
 
 // ---------------------------------------------------------------------------------------------
